@@ -92,7 +92,7 @@ export const DEMO_APPOINTMENTS: Appointment[] = [
     id: "apt-1",
     facilityId: "fac-002",
     facilityName: "Greenleaf Family Clinic",
-    facilityImage: facGreenleaf(),
+    facilityImage: facClinic,
     reason: "Blood pressure review",
     preferredDate: daysAgo(-3).slice(0, 10),
     preferredTime: "10:30 AM",
@@ -105,7 +105,7 @@ export const DEMO_APPOINTMENTS: Appointment[] = [
     id: "apt-2",
     facilityId: "fac-001",
     facilityName: "Lagoonview Specialist Hospital",
-    facilityImage: "",
+    facilityImage: facClinic,
     reason: "Cardiology consultation (referral)",
     preferredDate: daysAgo(-9).slice(0, 10),
     preferredTime: "2:00 PM",
@@ -117,7 +117,7 @@ export const DEMO_APPOINTMENTS: Appointment[] = [
     id: "apt-3",
     facilityId: "fac-006",
     facilityName: "Gbagada Diagnostic Partners",
-    facilityImage: "",
+    facilityImage: facClinic,
     reason: "Lipid profile test",
     preferredDate: daysAgo(-16).slice(0, 10),
     preferredTime: "9:00 AM",
@@ -129,7 +129,7 @@ export const DEMO_APPOINTMENTS: Appointment[] = [
     id: "apt-4",
     facilityId: "fac-002",
     facilityName: "Greenleaf Family Clinic",
-    facilityImage: "",
+    facilityImage: facClinic,
     reason: "Malaria test and consultation",
     preferredDate: daysAgo(21).slice(0, 10),
     preferredTime: "11:00 AM",
@@ -138,13 +138,6 @@ export const DEMO_APPOINTMENTS: Appointment[] = [
     idempotencyKey: "demo-key-4",
   },
 ];
-
-function facGreenleaf(): string {
-  // Imported lazily to avoid circular import noise; replaced below.
-  return "";
-}
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const fixImages = (appointments: Appointment[]) => appointments;
 
 export const DEMO_RECORDS: HealthRecordRef[] = [
   {
