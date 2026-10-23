@@ -8,6 +8,7 @@ import type {
   NotificationItem,
   Profile,
 } from "./types";
+import facClinic from "@/assets/fac-clinic.jpg";
 
 /**
  * FICTIONAL DEMONSTRATION DATA.
