@@ -1,6 +1,7 @@
 import { FACILITIES } from "@/data/facilities";
 import { SYMPTOM_CATEGORIES } from "@/data/mockData";
-import type { CareNeed, Facility, MatchResult, SymptomCategory } from "@/data/types";
+import type { CareNeed, Facility, MatchResult } from "@/data/types";
+import type { SymptomCategory } from "@/data/mockData";
 
 /**
  * TakeHealth facility-matching engine (demonstration rules).
