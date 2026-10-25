@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { Bell, Globe, LogIn, WifiOff, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -67,7 +67,7 @@ function NotificationsSheet() {
   );
 }
 
-function ShellLayout({ children }: { children: ReactNode }) {
+function ShellLayout() {
   const { session } = useStore();
   const online = useOnline();
   const navigate = useNavigate();
@@ -115,7 +115,9 @@ function ShellLayout({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      <main className="mx-auto max-w-lg px-4 pt-4 pb-28">{children}</main>
+      <main className="mx-auto max-w-lg px-4 pt-4 pb-28">
+        <Outlet />
+      </main>
       <BottomNav />
     </div>
   );

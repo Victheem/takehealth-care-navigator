@@ -3,7 +3,7 @@ import { Link, useNavigate, createFileRoute } from "@tanstack/react-router";
 import { Bookmark, Filter, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import {
   Sheet,
@@ -23,8 +23,7 @@ import {
   type MatchFilters,
 } from "@/lib/matching";
 import { useStore } from "@/lib/store";
-import type { MatchResult, SymptomCategory } from "@/data/types";
-import type { SymptomCategory as SymptomCategoryData } from "@/data/mockData";
+import type { MatchResult } from "@/data/types";
 
 export const Route = createFileRoute("/_shell/find-care")({
   component: FindCare,

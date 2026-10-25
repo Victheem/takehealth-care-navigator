@@ -40,7 +40,7 @@ function Onboarding() {
     return () => window.clearTimeout(t);
   }, []);
 
-  const s = slides[slide];
+  const s = slides[slide]!;
   const Icon = s.icon;
 
   return (
