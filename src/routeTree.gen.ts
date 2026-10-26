@@ -14,8 +14,12 @@ import { Route as ShellRouteImport } from './routes/_shell'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignUpRouteImport } from './routes/sign-up'
+import { Route as ShellAppointmentsRouteImport } from './routes/_shell.appointments'
+import { Route as ShellAssessmentRouteImport } from './routes/_shell.assessment'
 import { Route as ShellDashboardRouteImport } from './routes/_shell.dashboard'
 import { Route as ShellFindCareRouteImport } from './routes/_shell.find-care'
+import { Route as ShellMyHealthRouteImport } from './routes/_shell.my-health'
+import { Route as ShellFacilitiesIdRouteImport } from './routes/_shell.facilities.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -41,6 +45,16 @@ const SignUpRoute = SignUpRouteImport.update({
   path: '/sign-up',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShellAppointmentsRoute = ShellAppointmentsRouteImport.update({
+  id: '/appointments',
+  path: '/appointments',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellAssessmentRoute = ShellAssessmentRouteImport.update({
+  id: '/assessment',
+  path: '/assessment',
+  getParentRoute: () => ShellRoute,
+} as any)
 const ShellDashboardRoute = ShellDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -51,22 +65,40 @@ const ShellFindCareRoute = ShellFindCareRouteImport.update({
   path: '/find-care',
   getParentRoute: () => ShellRoute,
 } as any)
+const ShellMyHealthRoute = ShellMyHealthRouteImport.update({
+  id: '/my-health',
+  path: '/my-health',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellFacilitiesIdRoute = ShellFacilitiesIdRouteImport.update({
+  id: '/facilities/$id',
+  path: '/facilities/$id',
+  getParentRoute: () => ShellRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/appointments': typeof ShellAppointmentsRoute
+  '/assessment': typeof ShellAssessmentRoute
   '/dashboard': typeof ShellDashboardRoute
   '/find-care': typeof ShellFindCareRoute
+  '/my-health': typeof ShellMyHealthRoute
+  '/facilities/$id': typeof ShellFacilitiesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/appointments': typeof ShellAppointmentsRoute
+  '/assessment': typeof ShellAssessmentRoute
   '/dashboard': typeof ShellDashboardRoute
   '/find-care': typeof ShellFindCareRoute
+  '/my-health': typeof ShellMyHealthRoute
+  '/facilities/$id': typeof ShellFacilitiesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -75,8 +107,12 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/_shell/appointments': typeof ShellAppointmentsRoute
+  '/_shell/assessment': typeof ShellAssessmentRoute
   '/_shell/dashboard': typeof ShellDashboardRoute
   '/_shell/find-care': typeof ShellFindCareRoute
+  '/_shell/my-health': typeof ShellMyHealthRoute
+  '/_shell/facilities/$id': typeof ShellFacilitiesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -85,16 +121,24 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/sign-in'
     | '/sign-up'
+    | '/appointments'
+    | '/assessment'
     | '/dashboard'
     | '/find-care'
+    | '/my-health'
+    | '/facilities/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/forgot-password'
     | '/sign-in'
     | '/sign-up'
+    | '/appointments'
+    | '/assessment'
     | '/dashboard'
     | '/find-care'
+    | '/my-health'
+    | '/facilities/$id'
   id:
     | '__root__'
     | '/'
@@ -102,8 +146,12 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/sign-in'
     | '/sign-up'
+    | '/_shell/appointments'
+    | '/_shell/assessment'
     | '/_shell/dashboard'
     | '/_shell/find-care'
+    | '/_shell/my-health'
+    | '/_shell/facilities/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -151,6 +199,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignUpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_shell/appointments': {
+      id: '/_shell/appointments'
+      path: '/appointments'
+      fullPath: '/appointments'
+      preLoaderRoute: typeof ShellAppointmentsRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/assessment': {
+      id: '/_shell/assessment'
+      path: '/assessment'
+      fullPath: '/assessment'
+      preLoaderRoute: typeof ShellAssessmentRouteImport
+      parentRoute: typeof ShellRoute
+    }
     '/_shell/dashboard': {
       id: '/_shell/dashboard'
       path: '/dashboard'
@@ -165,17 +227,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellFindCareRouteImport
       parentRoute: typeof ShellRoute
     }
+    '/_shell/my-health': {
+      id: '/_shell/my-health'
+      path: '/my-health'
+      fullPath: '/my-health'
+      preLoaderRoute: typeof ShellMyHealthRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/facilities/$id': {
+      id: '/_shell/facilities/$id'
+      path: '/facilities/$id'
+      fullPath: '/facilities/$id'
+      preLoaderRoute: typeof ShellFacilitiesIdRouteImport
+      parentRoute: typeof ShellRoute
+    }
   }
 }
 
 interface ShellRouteChildren {
+  ShellAppointmentsRoute: typeof ShellAppointmentsRoute
+  ShellAssessmentRoute: typeof ShellAssessmentRoute
   ShellDashboardRoute: typeof ShellDashboardRoute
   ShellFindCareRoute: typeof ShellFindCareRoute
+  ShellMyHealthRoute: typeof ShellMyHealthRoute
+  ShellFacilitiesIdRoute: typeof ShellFacilitiesIdRoute
 }
 
 const ShellRouteChildren: ShellRouteChildren = {
+  ShellAppointmentsRoute: ShellAppointmentsRoute,
+  ShellAssessmentRoute: ShellAssessmentRoute,
   ShellDashboardRoute: ShellDashboardRoute,
   ShellFindCareRoute: ShellFindCareRoute,
+  ShellMyHealthRoute: ShellMyHealthRoute,
+  ShellFacilitiesIdRoute: ShellFacilitiesIdRoute,
 }
 
 const ShellRouteWithChildren = ShellRoute._addFileChildren(ShellRouteChildren)
