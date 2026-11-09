@@ -261,7 +261,7 @@ function Assessment() {
               <a href="tel:123">Call 123 now</a>
             </Button>
             <Button variant="outline" asChild>
-              <Link to="/facilities/fac-001">Nearest 24-hour hospital (demo)</Link>
+              <Link to="/facilities/$id" params={{ id: "fac-001" }}>Nearest 24-hour hospital (demo)</Link>
             </Button>
             <Button variant="ghost" onClick={restart}>
               Back to assessment
@@ -328,7 +328,7 @@ function Assessment() {
     <div className="space-y-5">
       <PageHeader
         title="Your matches"
-        subtitle={result?.triageNote}
+        subtitle={result?.triageNote ?? ""}
         action={<DemoTag />}
       />
       <SectionCard title="Assessment summary">

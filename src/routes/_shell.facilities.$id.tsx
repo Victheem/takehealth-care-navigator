@@ -279,7 +279,7 @@ function BookingSheet({
   const navigate = useNavigate();
   const [reason, setReason] = useState("");
   const [date, setDate] = useState("");
-  const [time, setTime] = useState(TIME_SLOTS[0]);
+  const [time, setTime] = useState<string>(TIME_SLOTS[0] ?? "9:00 AM");
   const [note, setNote] = useState("");
 
   const submit = (e: React.FormEvent) => {

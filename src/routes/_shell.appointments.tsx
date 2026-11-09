@@ -116,7 +116,7 @@ function AppointmentCard({ appointment, onReschedule }: { appointment: Appointme
       <div className="mt-3 flex flex-wrap gap-2 border-t pt-3">
         {summaryEligible ? (
           <Button asChild size="sm" variant="secondary" className="rounded-lg">
-            <Link to="/summary" search={{ apt: appointment.id }}>
+            <Link to="/facilities/$id" params={{ id: appointment.facilityId }}>
               <FileText className="h-3.5 w-3.5" /> Pre-consultation summary
             </Link>
           </Button>
