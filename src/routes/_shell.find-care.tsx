@@ -24,6 +24,7 @@ import {
 } from "@/lib/matching";
 import { useStore } from "@/lib/store";
 import type { MatchResult } from "@/data/types";
+import type { SymptomCategory as SymptomCategoryData } from "@/data/mockData";
 
 export const Route = createFileRoute("/_shell/find-care")({
   component: FindCare,

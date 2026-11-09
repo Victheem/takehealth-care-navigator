@@ -203,7 +203,7 @@ function MyHealth() {
 
       <div className="pb-2">
         <Button variant="secondary" asChild className="w-full">
-          <Link to="/summary">Prepare pre-consultation summary</Link>
+          <Link to="/appointments">View appointments</Link>
         </Button>
       </div>
     </div>
