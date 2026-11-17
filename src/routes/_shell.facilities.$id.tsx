@@ -225,7 +225,12 @@ function FacilityDetail() {
           <SheetTrigger asChild>
             <Button className="flex-1 rounded-xl">Request appointment</Button>
           </SheetTrigger>
-          <BookingSheet facilityId={facility.id} facilityName={facility.name} onDone={() => setBookOpen(false)} />
+          <BookingSheet
+            facilityId={facility.id}
+            facilityName={facility.name}
+            facilityImage={facility.image}
+            onDone={() => setBookOpen(false)}
+          />
         </Sheet>
         <Button variant="outline" className="rounded-xl" onClick={toggleSave}>
           <Bookmark className={saved ? "h-4 w-4 fill-current" : "h-4 w-4"} />
@@ -269,10 +274,12 @@ function FacilityDetail() {
 function BookingSheet({
   facilityId,
   facilityName,
+  facilityImage,
   onDone,
 }: {
   facilityId: string;
   facilityName: string;
+  facilityImage: string;
   onDone: () => void;
 }) {
   const { assessment } = useStore();
@@ -291,6 +298,7 @@ function BookingSheet({
     const created = store.requestAppointment({
       facilityId,
       facilityName,
+      facilityImage,
       reason: reason.trim(),
       preferredDate: date,
       preferredTime: time,
